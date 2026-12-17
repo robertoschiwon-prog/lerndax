@@ -519,6 +519,8 @@
   const fotoBild = LernDaxBausteine.fotoBild;
   Object.keys(FOTOS).forEach((name) => { const zeichnung = BILDER[name], f = FOTOS[name]; BILDER[name] = () => fotoBild(zeichnung, f); });
   D.bilder = BILDER;
+  // Zeichen-Hilfen für weitere Themen-Dateien (seit v130: klasse5-kriechtiere.js)
+  D.zeichnen = { S, bg, nr, marken, LAND, WASSER, TINTE };
   D.teile = { fischNr: FISCH_TEILE, feder: FEDER_TEILE, ei: EI_TEILE, skelett: SKELETT_TEILE };
 
 })();

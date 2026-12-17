@@ -488,9 +488,12 @@
         { id: 'b5-kt-vielfalt', buch: 'S. 60–63', title: 'Die Vielfalt der Kriechtiere', icon: '🐊', gen: G.ktVielfalt },
         { id: 'b5-kt-merkmale', buch: 'S. 60–65', title: 'Merkmale: Lurch oder Kriechtier?', icon: '🧱', gen: G.ktMerkmale },
         { id: 'b5-kt-eidechse', buch: 'S. 68–71', title: 'Heimische Eidechsen', icon: '🦎', gen: G.ktEidechse },
+        { id: 'b5-kt-zaun', buch: 'S. 68–71', title: 'Zauneidechse: Skelett, Organe, Wärme', icon: '🌡', gen: G.ktZaun },
         { id: 'b5-kt-schlange', buch: 'S. 72–75', title: 'Heimische Schlangen', icon: '🐍', gen: G.ktSchlange },
+        { id: 'b5-kt-schlange-genau', buch: 'S. 72–75', title: 'Schlangen: Kiefer, Gift, Glattnatter', icon: '🦷', gen: G.ktSchlangeGenau },
         { id: 'b5-kt-fortpfl', buch: 'S. 70–71', title: 'Fortpflanzung: Eier an Land', icon: '🥚', gen: G.ktFortpfl },
         { id: 'b5-kt-schutz', buch: 'S. 76–77', title: 'Kriechtiere brauchen Schutz', icon: '🛡', gen: G.ktSchutz },
+        { id: 'b5-kt-saurier', buch: 'S. 78–81', title: 'Reptilien vergangener Zeiten', icon: '🦕', gen: G.ktSaurier },
       ] },
       { id: 'b5-voegel', nr: 5, title: 'Vögel in ihren Lebensräumen', topics: [
         { id: 'b5-vogel-vielfalt', buch: 'S. 86–87', title: 'Die Vielfalt der Vögel', icon: '🐦', gen: G.vogelVielfalt },

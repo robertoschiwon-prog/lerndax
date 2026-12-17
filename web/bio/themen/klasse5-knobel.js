@@ -88,6 +88,7 @@
     'b5-winter-wechsel': [['Bei wie viel Grad ist Wasser am schwersten? (Zahl)', ['4', 'vier'], 'Deshalb hat das Wasser am Teichgrund etwa vier Grad.']],
     'b5-winter-gleich': [['Wie heißt das Nest des Eichhörnchens?', ['Kobel'], 'Eine Kugel aus Zweigen, innen weich gepolstert.'], ['Wie nennt man das Markieren von Vögeln mit nummerierten Ringen?', ['Beringung', 'Vogelberingung', 'Beringen'], 'So erforscht man den Vogelzug.']],
   };
+  Object.assign(T, D.kriechtiereKnobel || {});
   for (const t of themen()) {
     const v = ausSammlung(t.id);
     for (const [f, a, w] of T[t.id] || []) v.push(() => tipp(f, a, 'Denk an das Thema. Groß- und Kleinschreibung ist egal.', `<b>${a[0]}</b>: ${w}`));

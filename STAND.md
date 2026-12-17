@@ -1,6 +1,6 @@
 # LernDax – Projektstand & Gedächtnis
 
-**Stand: 22.11.2026, Version `lerndax-v128`** · **Zuerst Abschnitt 0 lesen (Übergabe).** Diese Datei ist das Gedächtnis des Projekts. Sie enthält alles, was in
+**Stand: 17.12.2026, Version `lerndax-v130`** · **Zuerst Abschnitt 0 lesen (Übergabe).** Diese Datei ist das Gedächtnis des Projekts. Sie enthält alles, was in
 den Chats mit Claude besprochen, entschieden und gebaut wurde, damit ein neuer Chat (oder ein
 Mensch) ohne Vorwissen weitermachen kann.
 
@@ -21,6 +21,30 @@ Weitere Dokumente:
   dieses Repository öffentlich ist. Diese Datei hier bleibt deshalb bewusst neutral.
 
 ---
+
+## 0-neu-38. Trainingsseite für die Bio-Arbeit am 18.12.2026: Kriechtiere, Buch S. 69–83 (lerndax-v129/v130, 17.12.2026)
+
+Roberto (17.12., abends, Arbeit am nächsten Tag): „Bioarbeit mit den Themen von Seite 69–77 … wieder eine Lernseite wie in Mathe“,
+dann „Reptilien bis Seite 83 müssen auch noch rein“. Buchseiten 68–83 aus `notizen/schulbuch-bio` gelesen (Foto-Nr. = Seite + 2).
+- **v129:** Trainingsseite `bio/?t=bio-2026-12-18` (`web/plattform/trainings.js`) zuerst nur mit den vorhandenen Kriechtier-Themen,
+  damit sofort gelernt werden kann.
+- **v130:** drei neue Themen in Bereich 4, alle in `web/bio/themen/klasse5-kriechtiere.js` (BioDax jetzt **53 Themen**):
+  - `b5-kt-zaun` „Zauneidechse: Skelett, Organe, Wärme“ (S. 68–71): Skelett, Haut im Schnitt und 12 innere Organe zum Beschriften
+    (eigene Zeichnungen `echseSkelett`, `echseHaut`, `echseOrgane`), Fortbewegung, Sollbruchstelle, Häutung, Lunge, Herz, Fortpflanzung,
+    Winter, Mauer- und Smaragdeidechse, „Wo ist die Eidechse?“ (Morgen/Mittag/Winter, Bilder `waerme0–2`).
+  - `b5-kt-schlange-genau` „Schlangen: Kiefer, Gift, Glattnatter“ (S. 72–75): Gleiten mit Rippen und Bauchschuppen, Züngeln, Kiefer mit
+    dehnbarem Band und Kieferstiel, Kreuzotter (Giftzähne, lebend gebärend), Glattnatter, Köpfe erkennen (`kopfRingelnatter`,
+    `kopfKreuzotter`, `kopfGlattnatter`), Schädel beschriften (`schlangenSchaedel`).
+  - `b5-kt-saurier` „Reptilien vergangener Zeiten“ (Wahlbereich S. 78–81): Fossilien, Erdzeitalter, Trias/Jura/Kreide, Saurier, Evolution, Paläontologie.
+  - Ergänzt (Buch S. 76–77, 82–83): `b5-kt-schutz` (+11 Fragen, +3 Sortier-Begriffe), `b5-kt-vielfalt` (+7), `b5-kt-fortpfl` (+2), `b5-kt-merkmale` (+2, „Teste dich“).
+  - Neue Animationen in `web/bio/erklaerungen/klasse5.js`: `waerme` (Eidechse im Tageslauf, Farbe = Körpertemperatur), `schlucken`
+    (Unterkieferhälften laufen über die Beute), `gleiten` (Rippe vor, Bauchschuppe auf, vorschieben), `fossil` (Entstehung eines Fossils),
+    `zeitalter` (Erdgeschichte als ein Tag: Erdaltertum ab 21:22 Uhr, Saurier sterben 23:41 Uhr).
+  - `basis.js` gibt die Zeichen-Hilfen als `D.zeichnen` weiter. Knobel-Aufgaben für die neuen Themen (`D.kriechtiereKnobel`).
+- Training jetzt 6 Gruppen, 9 Themen: Eidechsen, Fortpflanzung, Schlangen, Schutz, Reptilien vergangener Zeiten, Alles auf einen Blick.
+- **Geprüft:** `biodax.py 2` für alle 9 Kriechtier-Themen (108 Antworten, 0 Fehler), `biodax_knobel.py` (915 Aufgaben, 0 Fehler),
+  Trainingsseite mit 3 Runden durchgespielt, alle neuen Bilder und Animationen angesehen.
+- Zahlen wie im Buch (Text): Erdaltertum bis vor 245 Mio. Jahren, Ende der Kreidezeit vor etwa 65 Mio. Jahren (in `b5-entwicklung` steht 66, wie in der Buchgrafik).
 
 ## 0-neu-37. Alle Eingaben durchgesehen: Richtige Antworten scheitern nicht mehr an der Schreibweise (lerndax-v128, 22.11.2026)
 
