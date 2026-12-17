@@ -645,3 +645,8 @@ a.pill.coin{text-decoration:none;color:var(--ink);background:#fff6d6}
 /* Anzeigen im Kopf groß genug zum Antippen (🪙 führt zum Laden), v114 */
 .pills .pill{min-height:36px}
 @media (max-width:400px){.pills .pill.syncpill{min-height:0}}
+
+/* Knopf zur Trainingsseite einer bevorstehenden Arbeit (seit v131) */
+.trlink{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 16px;text-decoration:none;text-align:left}
+.trlink .ic{font-size:22px}
+.trlink small{font-weight:700;opacity:.9}

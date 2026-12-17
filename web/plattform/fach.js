@@ -313,6 +313,13 @@
     bindName();
   }
 
+  // Bevorstehende Klassenarbeit dieses Fachs: Knopf zur Trainingsseite, vom Anlegen bis zum Tag der Arbeit (seit v131, Wunsch Roberto 17.12.2026)
+  function trainingsLinks() {
+    return Object.entries(window.LERNDAX_TRAININGS || {})
+      .filter(([, t]) => t.fach === F.id && daysUntil(t.datum) >= 0 && daysUntil(t.datum) <= 14)
+      .map(([id, t]) => { const d = daysUntil(t.datum);
+        return `<a class="btn org trlink" href="?t=${encodeURIComponent(id)}"><span class="ic">🎯</span>Training: ${esc(t.titel)}<small>${d === 0 ? 'heute' : d === 1 ? 'morgen' : 'in ' + d + ' Tagen'} · alle Themen der Arbeit an einem Ort</small></a>`; }).join('');
+  }
   function home() {
     sayStop();
     if (TR) return trainingHome();
@@ -324,6 +331,7 @@
       ${nameCard()}
       <div class="hello">${AVA ? `<button class="avabtn" data-ava aria-label="Avatar ändern">${AVA.ich(56)}</button>` : ''}<div><h1>${greet}</h1><p>Klasse 5 · Gymnasium Sachsen</p><p class="goal${roundsToday() >= 1 ? ' done' : ''}">${goalLine()}</p></div></div>
       <div class="grades">${Array.from({ length: 10 }, (_, i) => i + 1).map((g) => `<button class="gchip ${g === 5 ? 'on' : 'soon'}" data-grade="${g}">${g}</button>`).join('')}</div>
+      ${trainingsLinks()}
       ${weiterBtn()}
       ${!hasDisc() ? knobelBar(allTopics()) : knobelReif(allTopics()).length ? `<div class="jumps"><button class="jump" data-jump="entdecken"><i>✦</i>Entdecken<small>↓</small></button>${knobelBar(allTopics(), true)}</div>` : `<button class="jump" data-jump="entdecken"><i>✦</i>Entdecken: ${F.entdeckenKurz}<small>↓</small></button>`}
       <div class="quick${mixOk && weak.length ? '' : mixOk || weak.length ? ' one' : ' none'}">

@@ -102,6 +102,8 @@ a.pill.coin{text-decoration:none;background:#fff6d6}
 .elink{display:inline-block;font-weight:800;color:var(--ink);padding:10px 14px;border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);text-decoration:none;background:var(--card)}
 .enote{color:var(--soft);font-size:13px;font-weight:700;margin:4px 2px 14px}
 @media (max-width:360px){.ezahlen{grid-template-columns:repeat(2,1fr)}}
+.trlink{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#ff6b35;color:#fff;text-decoration:none;border:2px solid var(--ink,#1f1b2d);box-shadow:0 4px 0 var(--ink,#1f1b2d)}
+.trlink .ic{font-size:26px}.trlink b{display:block;font-size:17px}.trlink small{display:block;font-weight:700;opacity:.95}.trlink .go{margin-left:auto;font-size:22px;font-weight:800}
 </style>
 </head>
 <body>
@@ -110,6 +112,7 @@ a.pill.coin{text-decoration:none;background:#fff6d6}
 <script src="plattform/avatare.js"></script>
 <script src="plattform/belohnung.js"></script>
 <script src="plattform/faecher.js"></script>
+<script src="plattform/trainings.js"></script>
 <script src="plattform/config.js"></script>
 <script src="plattform/sync.js"></script>
 <script>
@@ -193,6 +196,13 @@ a.pill.coin{text-decoration:none;background:#fff6d6}
     window.scrollTo(0, 0);
   }
 
+  // Bevorstehende Klassenarbeiten: Knopf zur Trainingsseite bis zum Tag der Arbeit (seit v131)
+  function trainings(aktiv) {
+    const tage = (iso) => { const [y, m, d] = iso.split('-').map(Number), n = new Date(); return Math.round((new Date(y, m - 1, d) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
+    return Object.entries(window.LERNDAX_TRAININGS || {}).map(([id, t]) => ({ id, t, f: aktiv.find((x) => x.id === t.fach), d: tage(t.datum) }))
+      .filter((x) => x.f && x.d >= 0 && x.d <= 14)
+      .map(({ id, t, f, d }) => `<a class="trlink" href="${f.href}?t=${encodeURIComponent(id)}"><span class="ic">🎯</span><span><b>Training: ${esc(t.titel)}</b><small>${d === 0 ? 'Heute' : d === 1 ? 'Morgen' : 'In ' + d + ' Tagen'} · ${f.name} · alle Themen der Arbeit an einem Ort</small></span><span class="go">→</span></a>`).join('');
+  }
   function render() {
     if (location.hash === '#eltern') return eltern();
     const k = klasse();
@@ -219,6 +229,7 @@ a.pill.coin{text-decoration:none;background:#fff6d6}
         <div><h1>${name ? `Hallo ${esc(name)}!` : 'Hallo!'}</h1>
         <p>${!avatar ? 'Tipp auf das Bild und such dir deinen Avatar aus!' : goal ? 'Tagesziel geschafft – stark! 💪' : today ? 'Heute schon geübt. Für das Tagesziel fehlt noch eine ganze Runde.' : 'Was möchtest du heute lernen?'}</p></div>
       </div>
+      ${trainings(aktiv)}
       <div class="subjects">
         ${all.map(({ f, s }) => `<a class="subj${all.length === 1 ? ' solo' : ''}" href="${f.href}">
             <span class="ic" style="background:${f.farbe}${dunkel(f.farbe) ? ';color:var(--ink)' : ''}">${f.dachs ? `<img src="${f.dachs}" alt="">` : f.icon}</span>

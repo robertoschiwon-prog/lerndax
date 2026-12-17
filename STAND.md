@@ -1,6 +1,6 @@
 # LernDax – Projektstand & Gedächtnis
 
-**Stand: 17.12.2026, Version `lerndax-v130`** · **Zuerst Abschnitt 0 lesen (Übergabe).** Diese Datei ist das Gedächtnis des Projekts. Sie enthält alles, was in
+**Stand: 17.12.2026, Version `lerndax-v131`** · **Zuerst Abschnitt 0 lesen (Übergabe).** Diese Datei ist das Gedächtnis des Projekts. Sie enthält alles, was in
 den Chats mit Claude besprochen, entschieden und gebaut wurde, damit ein neuer Chat (oder ein
 Mensch) ohne Vorwissen weitermachen kann.
 
@@ -21,6 +21,15 @@ Weitere Dokumente:
   dieses Repository öffentlich ist. Diese Datei hier bleibt deshalb bewusst neutral.
 
 ---
+
+## 0-neu-39. Knopf zur Trainingsseite in der App (lerndax-v131, 17.12.2026)
+
+Roberto: „Ist es in Brunos App?“ → „ja“ (Knopf einbauen). Bisher waren Trainingsseiten nur über den Link erreichbar (Entscheidung 10.11.).
+Jetzt erscheint ein oranger Knopf „🎯 Training: <Titel>“ **auf der Startseite** (`web/index.html`, lädt dafür `plattform/trainings.js`)
+und **auf der Startseite des Fachs** (`trainingsLinks()` in `web/plattform/fach.js`, Stil `.trlink` in `fach.css`), sobald für das Fach
+eine Arbeit in den nächsten 14 Tagen eingetragen ist, bis einschließlich zum Tag der Arbeit. Danach verschwindet er von selbst.
+Geprüft: Knopf auf beiden Seiten angesehen (390 px), führt auf `bio/?t=bio-2026-12-18`; MaDax zeigt keinen (Arbeit vorbei);
+`training.py` ohne Fehler, `hub.py` nur Ladefehler externer Dienste (in der Testumgebung gesperrt).
 
 ## 0-neu-38. Trainingsseite für die Bio-Arbeit am 18.12.2026: Kriechtiere, Buch S. 69–83 (lerndax-v129/v130, 17.12.2026)
 
