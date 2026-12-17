@@ -38,4 +38,22 @@ window.LERNDAX_TRAININGS = {
       { text: 'Lösungen zum Kontrollieren', seiten: 'S. 228–232' },
     ],
   },
+  // Bio-Arbeit: Buch S. 69–77 (Heimische Eidechsen, Heimische Schlangen, Kriechtiere benötigen Schutz), angelegt 17.12.2026
+  'bio-2026-12-18': {
+    fach: 'bio',
+    titel: 'Bio-Arbeit: Kriechtiere',
+    datum: '2026-12-18',
+    gruppen: [
+      { titel: 'Heimische Eidechsen', buch: 'S. 68–71', themen: ['b5-kt-eidechse'] },
+      { titel: 'Fortpflanzung', buch: 'S. 70', themen: ['b5-kt-fortpfl'] },
+      { titel: 'Heimische Schlangen', buch: 'S. 72–75', themen: ['b5-kt-schlange'] },
+      { titel: 'Kriechtiere benötigen Schutz', buch: 'S. 76–77', themen: ['b5-kt-schutz'] },
+      { titel: 'Grundwissen: Haut, Lunge, wechselwarm', buch: 'S. 69–70, 82', themen: ['b5-kt-merkmale'] },
+    ],
+    buch: [
+      { text: 'Material: Organe der Zauneidechse, Verhalten an einem heißen Tag', seiten: 'S. 71' },
+      { text: 'Material: Köpfe von Ringelnatter und Kreuzotter', seiten: 'S. 75' },
+      { text: 'Alles auf einen Blick und Teste dich', seiten: 'S. 82–83' },
+    ],
+  },
 };
